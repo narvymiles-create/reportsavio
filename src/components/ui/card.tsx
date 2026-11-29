@@ -29,7 +29,17 @@ const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttribu
 CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn("p-4 pt-0 sm:p-6 sm:pt-0", className)} {...props} />,
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        // Callers that set their own padding keep it on every screen size.
+        /(^|\s)(p|px|py|pt|pb|pl|pr)-/.test(className ?? "") ? "p-4 pt-0" : "p-4 pt-0 sm:p-6 sm:pt-0",
+        className,
+      )}
+      {...props}
+    />
+  ),
 );
 CardContent.displayName = "CardContent";
 
