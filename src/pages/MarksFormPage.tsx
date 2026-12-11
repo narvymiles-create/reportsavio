@@ -534,8 +534,8 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
           <h1 className="text-3xl font-bold">{formTitle}</h1>
           <p className="text-muted-foreground">Enter marks; grade, totals, position and division compute live.</p>
         </div>
-        <div className="grid grid-cols-1 gap-2 rounded-md border bg-card p-3 sm:grid-cols-3 sm:gap-3 sm:p-4">
-          <div>
+        <div className="grid grid-cols-2 gap-2 rounded-md border bg-card p-3 sm:grid-cols-3 sm:gap-3 sm:p-4">
+          <div className="col-span-2 sm:col-span-1">
             <Label>Term</Label>
             <Select value={termId} onValueChange={setTermId}>
               <SelectTrigger><SelectValue placeholder="Select term" /></SelectTrigger>
@@ -596,17 +596,19 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
         {/* Print / download options */}
         <div className="grid grid-cols-1 items-center gap-3 rounded-md border bg-card p-3 text-sm sm:flex sm:flex-wrap sm:gap-4">
           <span className="font-medium">Print / download options:</span>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <Checkbox checked={hidePosition} onCheckedChange={(v) => setHidePosition(v === true)} />
-            Hide position column
-          </label>
+          <div className="grid grid-cols-2 gap-2 sm:contents">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <Checkbox checked={hidePosition} onCheckedChange={(v) => setHidePosition(v === true)} />
+              Hide position column
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <Checkbox checked={hideRemarks} onCheckedChange={(v) => setHideRemarks(v === true)} />
+              Hide remarks
+            </label>
+          </div>
           <label className="flex items-center gap-2 cursor-pointer">
             <Checkbox checked={hideEmptyOptional} onCheckedChange={(v) => setHideEmptyOptional(v === true)} />
             Hide optional subjects with no marks
-          </label>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <Checkbox checked={hideRemarks} onCheckedChange={(v) => setHideRemarks(v === true)} />
-            Hide remarks
           </label>
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
             <Label className="sm:whitespace-nowrap">Sort learners</Label>

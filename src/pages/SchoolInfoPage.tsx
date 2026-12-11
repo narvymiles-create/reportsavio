@@ -19,7 +19,7 @@ const schema = z.object({
   po_box: z.string().trim().max(50).optional().or(z.literal("")),
   tel: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(200).optional().or(z.literal("")),
-  website: z.string().trim().max(200).optional().or(z.literal("")),
+  website: z.string().trim().max(200).transform((v) => v.replace(/[<>"'`\s]/g, "")).optional().or(z.literal("")),
   motto: z.string().trim().max(300).optional().or(z.literal("")),
 });
 
@@ -337,7 +337,7 @@ export default function SchoolInfoPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Droplet className="h-4 w-4" /> Report Card Watermark</CardTitle>
             <CardDescription>
-              Upload a watermark (PNG/JPG, &lt; 5 MB). White background is removed automatically. Drag to position, scale, set opacity, or stretch to full page. Always renders behind report content.
+              Upload a watermark (PNG/JPG, &lt; 5 MB). Drag to position, scale, set opacity, or stretch to full page. Always renders behind report content.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -390,7 +390,7 @@ export default function SchoolInfoPage() {
             </div>
             <div className="space-y-1.5 md:col-span-2">
               <Label htmlFor="website">Website</Label>
-              <Input id="website" name="website" defaultValue={info?.website ?? ""} maxLength={200} />
+              <Input id="website" name="website" defaultValue={info?.website ?? ""} maxLength={200} autoComplete="off" onPaste={(e) => { e.preventDefault(); toast({ title: "Please type the website", description: "Pasting is turned off for this field." }); }} onDrop={(e) => e.preventDefault()} />
             </div>
             <div className="space-y-1.5 md:col-span-2">
               <Label htmlFor="motto">Motto</Label>

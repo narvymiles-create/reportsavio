@@ -137,11 +137,15 @@ export default function ClassesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-end justify-between gap-2 flex-wrap">
-        <div>
-          <h1 className="text-3xl font-bold">Classes &amp; Streams</h1>
-          <p className="text-muted-foreground">Create classes, assign class teachers, and manage streams.</p>
-        </div>
+      <div>
+        <h1 className="text-3xl font-bold">Classes &amp; Streams</h1>
+        <p className="text-muted-foreground">Create classes, assign class teachers, and manage streams.</p>
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <ToggleGroup type="single" value={view} onValueChange={(v) => { if (v === "grid" || v === "list") setView(v); }} variant="outline" size="sm" className="justify-start" aria-label="Class view">
+        <ToggleGroupItem value="grid" aria-label="Grid view" title="Grid view"><LayoutGrid className="h-4 w-4 mr-2" />Grid</ToggleGroupItem>
+        <ToggleGroupItem value="list" aria-label="List view" title="List view"><List className="h-4 w-4 mr-2" />List</ToggleGroupItem>
+        </ToggleGroup>
         <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setEditing(null); }}>
           <DialogTrigger asChild>
             <Button><Plus className="h-4 w-4 mr-1" /> Add class</Button>
@@ -212,10 +216,6 @@ export default function ClassesPage() {
         </Dialog>
       </div>
 
-      <ToggleGroup type="single" value={view} onValueChange={(v) => { if (v === "grid" || v === "list") setView(v); }} variant="outline" size="sm" className="justify-start" aria-label="Class view">
-        <ToggleGroupItem value="grid" aria-label="Grid view" title="Grid view"><LayoutGrid className="h-4 w-4 mr-2" />Grid</ToggleGroupItem>
-        <ToggleGroupItem value="list" aria-label="List view" title="List view"><List className="h-4 w-4 mr-2" />List</ToggleGroupItem>
-      </ToggleGroup>
 
       {loading ? (
         <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>

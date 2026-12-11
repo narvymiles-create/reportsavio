@@ -142,16 +142,16 @@ export function AppSidebar() {
             <div className="grid grid-cols-2 gap-1 rounded-md bg-sidebar-accent/40 p-0.5">
               <Button
                 size="sm"
-                variant={module === "primary" ? "default" : "ghost"}
-                className="h-7 text-xs"
+                variant="ghost"
+                className={module === "primary" ? "h-7 text-xs bg-amber-500 font-semibold text-black shadow hover:bg-amber-500/90 hover:text-black" : "h-7 text-xs"}
                 onClick={() => setModule("primary")}
               >
                 Primary
               </Button>
               <Button
                 size="sm"
-                variant={module === "nursery" ? "default" : "ghost"}
-                className="h-7 text-xs"
+                variant="ghost"
+                className={module === "nursery" ? "h-7 text-xs bg-amber-500 font-semibold text-black shadow hover:bg-amber-500/90 hover:text-black" : "h-7 text-xs"}
                 onClick={() => setModule("nursery")}
               >
                 Nursery
