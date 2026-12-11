@@ -179,8 +179,8 @@ export default function GradingPage() {
                   <TableRow key={g.id}>
                     <TableCell className="font-semibold">{g.grade}</TableCell>
                     <TableCell>{g.points}</TableCell>
-                    <TableCell>{g.min_mark} – {g.max_mark}</TableCell>
-                    <TableCell>{g.remark}</TableCell>
+                    <TableCell className="whitespace-nowrap">{g.min_mark} – {g.max_mark}</TableCell>
+                    <TableCell className="whitespace-nowrap">{g.remark}</TableCell>
                     <TableCell className="flex gap-1">
                       <Button size="icon" variant="ghost" onClick={() => { setGEdit(g); setGOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                       <Button size="icon" variant="ghost" onClick={() => removeGrade(g.id)}><Trash2 className="h-4 w-4" /></Button>

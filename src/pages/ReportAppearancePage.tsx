@@ -139,13 +139,13 @@ function AppearanceEditor({ schoolId, level }: { schoolId: string; level: "prima
       <div className="min-w-0 xl:sticky xl:top-4">
         <h2 className="font-semibold mb-3">Live report card preview</h2>
         {preview && "empty" in preview && preview.empty && <p className="text-sm text-muted-foreground mb-3">No saved {level === "primary" ? "Primary" : "Nursery"} learner and term are available. Empty report shown.</p>}
-        <div className="mb-3 grid gap-2 sm:grid-cols-3">
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           <Select value={termId} onValueChange={setTermId}><SelectTrigger aria-label="Term"><SelectValue placeholder="Term" /></SelectTrigger>
             <SelectContent>{terms.map(t => <SelectItem key={t.id} value={t.id}>{t.name} {t.year}</SelectItem>)}</SelectContent></Select>
           <Select value={classId} onValueChange={pickClass}><SelectTrigger aria-label="Class"><SelectValue placeholder="Class" /></SelectTrigger>
             <SelectContent><SelectItem value="all">All classes</SelectItem>{classes.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select>
-          <Select value={learnerId} onValueChange={setLearnerId} disabled={!visibleLearners.length}><SelectTrigger aria-label="Learner"><SelectValue placeholder="No learners" /></SelectTrigger>
-            <SelectContent>{visibleLearners.map(x => <SelectItem key={x.id} value={x.id}>{x.full_name}</SelectItem>)}</SelectContent></Select>
+          <div className="col-span-2 sm:col-span-1"><Select value={learnerId} onValueChange={setLearnerId} disabled={!visibleLearners.length}><SelectTrigger aria-label="Learner"><SelectValue placeholder="No learners" /></SelectTrigger>
+            <SelectContent>{visibleLearners.map(x => <SelectItem key={x.id} value={x.id}>{x.full_name}</SelectItem>)}</SelectContent></Select></div>
         </div>
         {!preview && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="h-4 w-4 animate-spin" />Loading report…</p>}
         {preview && <PrimaryPdfViewer learnerIds={["appearance-preview"]} termId={`appearance-${termId}-${learnerId}`} generate={generate} filename={`${level}-report-preview`} toolbar={<span />} />}

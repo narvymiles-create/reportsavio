@@ -373,8 +373,8 @@ export default function ReportCardsPage() {
       <Card>
         <CardHeader><CardTitle>Selection</CardTitle></CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            <div className="col-span-2 md:col-span-1">
               <Label>Term</Label>
               <Select value={termId} onValueChange={setTermId}>
                 <SelectTrigger><SelectValue placeholder="Select term" /></SelectTrigger>
@@ -479,8 +479,8 @@ export default function ReportCardsPage() {
                     <TableRow key={l.id}>
                       <TableCell>{i + 1}</TableCell>
                       <TableCell className="font-medium">{l.full_name}</TableCell>
-                      <TableCell>{r?.total_marks ?? "—"}</TableCell>
-                      <TableCell>{r?.average ?? "—"}</TableCell>
+                      <TableCell>{r?.total_marks != null ? Number(Number(r.total_marks).toFixed(1)) : "—"}</TableCell>
+                      <TableCell>{r?.average != null ? Number(Number(r.average).toFixed(1)) : "—"}</TableCell>
                       <TableCell>{r?.aggregate ?? "—"}</TableCell>
                       <TableCell>{r?.aggregate != null ? <Badge>{calculateDivision(r.aggregate)}</Badge> : "—"}</TableCell>
                       <TableCell>{r?.position ? `${r.position} / ${r.class_size}` : "—"}</TableCell>

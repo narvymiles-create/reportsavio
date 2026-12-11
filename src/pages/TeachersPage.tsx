@@ -410,6 +410,44 @@ export default function TeachersPage() {
           ) : teachers.length === 0 ? (
             <p className="text-sm text-muted-foreground py-8 text-center">No teachers yet. Add the first one.</p>
           ) : (
+            <>
+            <ul className="divide-y rounded-md border md:hidden">
+              {teachers.map((t) => {
+                const a = assignments[t.id] ?? { classes: [], subjects: [] };
+                return (
+                  <li key={t.id} className="space-y-2.5 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="break-words font-semibold leading-tight">{t.full_name}</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                          <Badge variant="secondary" className="text-[11px]">{ROLE_LABEL[t.role]}</Badge>
+                          {t.initials && <span>Initials: {t.initials}</span>}
+                        </div>
+                      </div>
+                      <div className="flex shrink-0">
+                        <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Edit teacher" onClick={() => openTeacherDialog(t)}><Pencil className="h-4 w-4" /></Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Delete teacher" onClick={() => handleDelete(t.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      </div>
+                    </div>
+                    {(t.email || t.phone) && (
+                      <div className="space-y-0.5 break-all text-xs text-muted-foreground">
+                        {t.email && <div>{t.email}</div>}
+                        {t.phone && <div>{t.phone}</div>}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap gap-1">
+                      {a.classes.map((c) => <Badge key={"c" + c.id} variant="outline" className="bg-primary/5 text-[11px]">CT: {c.name}</Badge>)}
+                      {a.subjects.map((s) => <Badge key={"s" + s.id} variant="outline" className="text-[11px]">{s.class_name} · {s.name}</Badge>)}
+                      {a.classes.length === 0 && a.subjects.length === 0 && <span className="text-xs text-muted-foreground">No assignments</span>}
+                    </div>
+                    <Button size="sm" variant="outline" className="w-full" onClick={() => openAssign(t)}>
+                      <ClipboardList className="mr-1 h-3.5 w-3.5" /> Edit Assignment
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="hidden md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -466,6 +504,8 @@ export default function TeachersPage() {
                 })}
               </TableBody>
             </Table>
+            </div>
+            </>
           )}
         </CardContent>
       </Card>
