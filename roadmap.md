@@ -1,3 +1,14 @@
+# Roadmap — dual marks entry
+
+- [ ] Inspect and document existing online marks, auth, assignments, reports and security architecture.
+- [ ] Add school-scoped centralised/teacher-based settings without changing existing marks or default behaviour.
+- [ ] Add online teacher accounts, assignments, restricted entry, drafts, submissions and attribution.
+- [ ] Add online administrator deadlines, monitoring, review, unlocks, history and audit logs.
+- [ ] Preserve and test existing Primary/Nursery calculations and report generation in both modes.
+- [ ] Test online permissions, migrations, mode switching and data preservation end to end.
+- [ ] Implement single-computer Tauri/SQLite teacher accounts, permissions, review, backups and mode switching — blocked until the desktop source is supplied.
+- [ ] Prepare and test multi-device synchronisation architecture; do not enable unfinished synchronisation.
+
 # Roadmap — pricing, payments & feature management
 
 - [ ] Hide visible scrollbars without disabling scrolling; distribute desktop navigation details and retain school-only phone navigation.
