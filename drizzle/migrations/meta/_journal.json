@@ -176,6 +176,20 @@
       "when": 1795548767717,
       "tag": "0024_restrict_has_role_to_self",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797404865453,
+      "tag": "0025_dual_marks_entry_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797404978386,
+      "tag": "0026_dual_marks_entry_secure_workflow",
+      "breakpoints": true
     }
   ]
 }

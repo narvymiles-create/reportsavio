@@ -22,6 +22,7 @@ export type Database = {
           school_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -50,35 +51,51 @@ export type Database = {
         Row: {
           assessment_key: string
           created_at: string
+          created_by: string | null
+          created_device_id: string | null
           id: string
           learner_id: string
           mark: number | null
+          revision: number
           school_id: string
           subject_id: string
           term_id: string
           updated_at: string
+          updated_by: string | null
+          updated_device_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assessment_key: string
           created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
           id?: string
           learner_id: string
           mark?: number | null
+          revision?: number
           school_id: string
           subject_id: string
           term_id: string
           updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
         }
         Update: {
           assessment_key?: string
           created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
           id?: string
           learner_id?: string
           mark?: number | null
+          revision?: number
           school_id?: string
           subject_id?: string
           term_id?: string
           updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
         }
         Relationships: [
           {
@@ -119,7 +136,7 @@ export type Database = {
           id: string
           key_hash: string
           key_hint: string
-          package: Json
+          package: NonNullable<Json>
           payment_id: string
           product: string
           revoked_at: string | null
@@ -129,6 +146,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -136,7 +154,7 @@ export type Database = {
           id?: string
           key_hash: string
           key_hint: string
-          package?: Json
+          package?: NonNullable<Json>
           payment_id: string
           product: string
           revoked_at?: string | null
@@ -153,7 +171,7 @@ export type Database = {
           id?: string
           key_hash?: string
           key_hint?: string
-          package?: Json
+          package?: NonNullable<Json>
           payment_id?: string
           product?: string
           revoked_at?: string | null
@@ -185,17 +203,18 @@ export type Database = {
           action: string
           actor: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           key_id: string | null
           payment_id: string | null
           school_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           key_id?: string | null
           payment_id?: string | null
@@ -205,7 +224,7 @@ export type Database = {
           action?: string
           actor?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           key_id?: string | null
           payment_id?: string | null
@@ -232,6 +251,7 @@ export type Database = {
           term_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           closes_on: string
@@ -266,6 +286,7 @@ export type Database = {
           severity: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -309,7 +330,7 @@ export type Database = {
           created_by: string | null
           currency: string
           description: string
-          details: Json
+          details: NonNullable<Json>
           failure_message: string | null
           fulfilled_at: string | null
           gateway_reference: string | null
@@ -334,6 +355,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           channel?: string | null
@@ -344,7 +366,7 @@ export type Database = {
           created_by?: string | null
           currency?: string
           description: string
-          details?: Json
+          details?: NonNullable<Json>
           failure_message?: string | null
           fulfilled_at?: string | null
           gateway_reference?: string | null
@@ -379,7 +401,7 @@ export type Database = {
           created_by?: string | null
           currency?: string
           description?: string
-          details?: Json
+          details?: NonNullable<Json>
           failure_message?: string | null
           fulfilled_at?: string | null
           gateway_reference?: string | null
@@ -435,6 +457,7 @@ export type Database = {
           updated_at: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           academic_year?: number | null
           admin_note?: string | null
@@ -506,6 +529,7 @@ export type Database = {
           subscription_grace_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capacity_grace_days?: number
           capacity_grace_percent?: number
@@ -538,7 +562,7 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           edition: string
           from_capacity: number | null
           from_tier: string | null
@@ -550,10 +574,11 @@ export type Database = {
           to_capacity: number
           to_tier: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           edition: string
           from_capacity?: number | null
           from_tier?: string | null
@@ -568,7 +593,7 @@ export type Database = {
         Update: {
           amount?: number
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           edition?: string
           from_capacity?: number | null
           from_tier?: string | null
@@ -624,6 +649,7 @@ export type Database = {
           result: string | null
           signature_valid: boolean
         }
+        ComputedFields: never
         Insert: {
           delivery_id: string
           event_type?: string | null
@@ -670,6 +696,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_signature_path?: string | null
           class_teacher_id?: string | null
@@ -720,6 +747,7 @@ export type Database = {
           text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           audience: Database["public"]["Enums"]["comment_audience"]
           created_at?: string
@@ -760,6 +788,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           field_id: string
           id?: string
@@ -808,6 +837,7 @@ export type Database = {
           licence_id: string
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string
           certificate?: string | null
@@ -867,6 +897,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           capacity: number
           certificate?: string | null
@@ -930,6 +961,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -975,6 +1007,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           grade: string
@@ -1019,6 +1052,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -1072,6 +1106,7 @@ export type Database = {
           stream_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_reg_type?: string | null
           active_reg_types?: string[]
@@ -1148,6 +1183,8 @@ export type Database = {
         Row: {
           bot: number | null
           created_at: string
+          created_by: string | null
+          created_device_id: string | null
           eot: number | null
           grade: string | null
           id: string
@@ -1155,16 +1192,22 @@ export type Database = {
           mid: number | null
           points: number | null
           remark: string | null
+          revision: number
           school_id: string
           subject_id: string
           teacher_initials: string | null
           term_id: string
           total: number | null
           updated_at: string
+          updated_by: string | null
+          updated_device_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bot?: number | null
           created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
           eot?: number | null
           grade?: string | null
           id?: string
@@ -1172,16 +1215,21 @@ export type Database = {
           mid?: number | null
           points?: number | null
           remark?: string | null
+          revision?: number
           school_id: string
           subject_id: string
           teacher_initials?: string | null
           term_id: string
           total?: number | null
           updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
         }
         Update: {
           bot?: number | null
           created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
           eot?: number | null
           grade?: string | null
           id?: string
@@ -1189,12 +1237,15 @@ export type Database = {
           mid?: number | null
           points?: number | null
           remark?: string | null
+          revision?: number
           school_id?: string
           subject_id?: string
           teacher_initials?: string | null
           term_id?: string
           total?: number | null
           updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
         }
         Relationships: [
           {
@@ -1206,39 +1257,387 @@ export type Database = {
           },
         ]
       }
-      nursery_assessments: {
+      marks_entry_assignments: {
         Row: {
-          comment: string | null
+          academic_year: number
+          allow_edit: boolean
+          centralised_entry_allowed: boolean
+          class_id: string | null
           created_at: string
-          grade: string | null
+          created_by: string | null
+          deadline_at: string | null
           id: string
-          learner_id: string
-          learning_area_id: string
+          learning_area_id: string | null
+          level: string
+          nursery_class_id: string | null
+          nursery_stream_id: string | null
           school_id: string
+          stream_id: string | null
+          subject_id: string | null
+          teacher_id: string
           term_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          comment?: string | null
+          academic_year: number
+          allow_edit?: boolean
+          centralised_entry_allowed?: boolean
+          class_id?: string | null
           created_at?: string
-          grade?: string | null
+          created_by?: string | null
+          deadline_at?: string | null
           id?: string
-          learner_id: string
-          learning_area_id: string
+          learning_area_id?: string | null
+          level: string
+          nursery_class_id?: string | null
+          nursery_stream_id?: string | null
           school_id: string
+          stream_id?: string | null
+          subject_id?: string | null
+          teacher_id: string
           term_id: string
           updated_at?: string
         }
         Update: {
+          academic_year?: number
+          allow_edit?: boolean
+          centralised_entry_allowed?: boolean
+          class_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deadline_at?: string | null
+          id?: string
+          learning_area_id?: string | null
+          level?: string
+          nursery_class_id?: string | null
+          nursery_stream_id?: string | null
+          school_id?: string
+          stream_id?: string | null
+          subject_id?: string | null
+          teacher_id?: string
+          term_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marks_entry_assignments_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_learning_area_id_fkey"
+            columns: ["learning_area_id"]
+            isOneToOne: false
+            referencedRelation: "nursery_learning_areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_nursery_class_id_fkey"
+            columns: ["nursery_class_id"]
+            isOneToOne: false
+            referencedRelation: "nursery_classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_nursery_stream_id_fkey"
+            columns: ["nursery_stream_id"]
+            isOneToOne: false
+            referencedRelation: "nursery_streams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_stream_id_fkey"
+            columns: ["stream_id"]
+            isOneToOne: false
+            referencedRelation: "streams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "teachers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_assignments_term_id_fkey"
+            columns: ["term_id"]
+            isOneToOne: false
+            referencedRelation: "terms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marks_entry_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          device_id: string | null
+          id: string
+          learner_id: string | null
+          learning_area_id: string | null
+          new_values: Json | null
+          old_values: Json | null
+          record_id: string
+          school_id: string
+          subject_id: string | null
+          table_name: string
+          term_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          device_id?: string | null
+          id?: string
+          learner_id?: string | null
+          learning_area_id?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id: string
+          school_id: string
+          subject_id?: string | null
+          table_name: string
+          term_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          device_id?: string | null
+          id?: string
+          learner_id?: string | null
+          learning_area_id?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string
+          school_id?: string
+          subject_id?: string | null
+          table_name?: string
+          term_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marks_entry_audit_log_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marks_entry_settings: {
+        Row: {
+          created_at: string
+          mode: string
+          school_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          mode?: string
+          school_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          mode?: string
+          school_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marks_entry_settings_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: true
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marks_entry_submission_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          note: string | null
+          school_id: string
+          submission_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          school_id: string
+          submission_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          school_id?: string
+          submission_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marks_entry_submission_events_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_submission_events_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "marks_entry_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marks_entry_submissions: {
+        Row: {
+          assignment_id: string
+          created_at: string
+          id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          school_id: string
+          status: string
+          submitted_at: string | null
+          teacher_id: string
+          unlocked_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          created_at?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_id: string
+          status?: string
+          submitted_at?: string | null
+          teacher_id: string
+          unlocked_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assignment_id?: string
+          created_at?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_id?: string
+          status?: string
+          submitted_at?: string | null
+          teacher_id?: string
+          unlocked_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marks_entry_submissions_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: true
+            referencedRelation: "marks_entry_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_submissions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marks_entry_submissions_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "teachers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nursery_assessments: {
+        Row: {
+          comment: string | null
+          created_at: string
+          created_by: string | null
+          created_device_id: string | null
+          grade: string | null
+          id: string
+          learner_id: string
+          learning_area_id: string
+          revision: number
+          school_id: string
+          term_id: string
+          updated_at: string
+          updated_by: string | null
+          updated_device_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
           comment?: string | null
           created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
+          grade?: string | null
+          id?: string
+          learner_id: string
+          learning_area_id: string
+          revision?: number
+          school_id: string
+          term_id: string
+          updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          created_by?: string | null
+          created_device_id?: string | null
           grade?: string | null
           id?: string
           learner_id?: string
           learning_area_id?: string
+          revision?: number
           school_id?: string
           term_id?: string
           updated_at?: string
+          updated_by?: string | null
+          updated_device_id?: string | null
         }
         Relationships: [
           {
@@ -1283,6 +1682,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_signature_path?: string | null
           class_teacher_id?: string | null
@@ -1326,6 +1726,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color: string
           created_at?: string
@@ -1371,6 +1772,7 @@ export type Database = {
           stream_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           class_id?: string | null
@@ -1433,6 +1835,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1473,6 +1876,7 @@ export type Database = {
           term_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_teacher_comment?: string | null
           created_at?: string
@@ -1527,6 +1931,7 @@ export type Database = {
           name: string
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -1569,6 +1974,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           description?: string
@@ -1599,6 +2005,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1630,6 +2037,7 @@ export type Database = {
           term_id: string | null
           term_number: number
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           id?: string
@@ -1694,6 +2102,7 @@ export type Database = {
           total_marks: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aggregate?: number | null
           average?: number | null
@@ -1749,9 +2158,10 @@ export type Database = {
           updated_at: string
           used: number
         }
+        ComputedFields: never
         Insert: {
           adjusted?: number
-          balance?: number | null
+          balance?: never
           purchased?: number
           school_id: string
           updated_at?: string
@@ -1759,7 +2169,7 @@ export type Database = {
         }
         Update: {
           adjusted?: number
-          balance?: number | null
+          balance?: never
           purchased?: number
           school_id?: string
           updated_at?: string
@@ -1787,6 +2197,7 @@ export type Database = {
           payment_id: string | null
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1850,6 +2261,7 @@ export type Database = {
           x: number
           y: number
         }
+        ComputedFields: never
         Insert: {
           align?: string
           definition_id?: string | null
@@ -1917,6 +2329,7 @@ export type Database = {
           school_id: string
           scope: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -1959,6 +2372,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           academic_year?: number | null
           definition_id: string
@@ -2008,7 +2422,7 @@ export type Database = {
       report_templates: {
         Row: {
           created_at: string
-          field_names: Json
+          field_names: NonNullable<Json>
           file_path: string
           id: string
           is_active: boolean
@@ -2018,12 +2432,13 @@ export type Database = {
           page_height: number
           page_width: number
           school_id: string
-          section_map: Json
+          section_map: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          field_names?: Json
+          field_names?: NonNullable<Json>
           file_path: string
           id?: string
           is_active?: boolean
@@ -2033,12 +2448,12 @@ export type Database = {
           page_height?: number
           page_width?: number
           school_id: string
-          section_map?: Json
+          section_map?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           created_at?: string
-          field_names?: Json
+          field_names?: NonNullable<Json>
           file_path?: string
           id?: string
           is_active?: boolean
@@ -2048,7 +2463,7 @@ export type Database = {
           page_height?: number
           page_width?: number
           school_id?: string
-          section_map?: Json
+          section_map?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -2072,6 +2487,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custom_capacity?: number | null
@@ -2114,6 +2530,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_learners: number
           edition: string
@@ -2154,6 +2571,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           enabled: boolean
           feature_key: string
@@ -2218,6 +2636,7 @@ export type Database = {
           watermark_y: number
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -2301,6 +2720,7 @@ export type Database = {
           school_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2345,6 +2765,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           amount?: number
@@ -2407,6 +2828,7 @@ export type Database = {
           term_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           chosen_by?: string | null
@@ -2457,6 +2879,7 @@ export type Database = {
           subscription_id: string | null
           term_number: number
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           granted_at?: string
@@ -2518,6 +2941,7 @@ export type Database = {
           stamp_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -2552,6 +2976,7 @@ export type Database = {
           name: string
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -2598,6 +3023,7 @@ export type Database = {
           subject_teacher_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           code: Database["public"]["Enums"]["subject_code"]
@@ -2656,21 +3082,22 @@ export type Database = {
           key: string
           school_id: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
           school_id: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           id?: string
           key?: string
           school_id?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -2684,6 +3111,7 @@ export type Database = {
       }
       teachers: {
         Row: {
+          account_disabled_at: string | null
           created_at: string
           email: string | null
           full_name: string
@@ -2695,8 +3123,11 @@ export type Database = {
           section: string
           signature_path: string | null
           updated_at: string
+          user_id: string | null
         }
+        ComputedFields: never
         Insert: {
+          account_disabled_at?: string | null
           created_at?: string
           email?: string | null
           full_name: string
@@ -2708,8 +3139,10 @@ export type Database = {
           section?: string
           signature_path?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
+          account_disabled_at?: string | null
           created_at?: string
           email?: string | null
           full_name?: string
@@ -2721,6 +3154,7 @@ export type Database = {
           section?: string
           signature_path?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -2745,6 +3179,7 @@ export type Database = {
           template_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -2801,6 +3236,7 @@ export type Database = {
           x: number
           y: number
         }
+        ComputedFields: never
         Insert: {
           align?: string
           created_at?: string
@@ -2852,6 +3288,7 @@ export type Database = {
           required: boolean
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           field_key: string
           required?: boolean
@@ -2878,19 +3315,20 @@ export type Database = {
           configuration_hash: string
           learner_id: string
           level: string
-          results: Json
+          results: NonNullable<Json>
           school_id: string
           template_id: string
           term_id: string
           verified_at: string
           verified_by: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: number
           configuration_hash: string
           learner_id: string
           level: string
-          results: Json
+          results: NonNullable<Json>
           school_id: string
           template_id: string
           term_id: string
@@ -2902,7 +3340,7 @@ export type Database = {
           configuration_hash?: string
           learner_id?: string
           level?: string
-          results?: Json
+          results?: NonNullable<Json>
           school_id?: string
           template_id?: string
           term_id?: string
@@ -2947,6 +3385,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -2990,6 +3429,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3078,7 +3518,10 @@ export type Database = {
         Args: { _key_id: string; _note?: string }
         Returns: Json
       }
-      billing_daily_maintenance: { Args: never; Returns: Json }
+      billing_daily_maintenance: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       billing_fulfil_payment: {
         Args: {
           _amount: number
@@ -3114,7 +3557,10 @@ export type Database = {
         }
         Returns: Json
       }
-      billing_my_entitlement: { Args: never; Returns: Json }
+      billing_my_entitlement: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       billing_record_refund: {
         Args: { _payment_id: string; _refunded: number; _status: string }
         Returns: undefined
@@ -3123,7 +3569,10 @@ export type Database = {
         Args: { _school: string }
         Returns: undefined
       }
-      billing_refresh_my_capacity: { Args: never; Returns: undefined }
+      billing_refresh_my_capacity: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       billing_release_report_cards: {
         Args: { _learner_ids: string[]; _level: string; _term_id: string }
         Returns: number
@@ -3159,7 +3608,7 @@ export type Database = {
         Args: { _school: string; _term: number; _year: number }
         Returns: string
       }
-      billing_today: { Args: never; Returns: string }
+      billing_today: { Args: Record<PropertyKey, never>; Returns: string }
       billing_unlock_report_output: {
         Args: {
           _action: string
@@ -3178,7 +3627,10 @@ export type Database = {
         }
         Returns: string
       }
-      current_user_school_id: { Args: never; Returns: string }
+      current_user_school_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       feature__raise: { Args: { _key: string }; Returns: undefined }
       feature_enabled: {
         Args: { _key: string; _school: string }
@@ -3192,8 +3644,76 @@ export type Database = {
         Returns: boolean
       }
       is_school_billing_admin: { Args: { _school: string }; Returns: boolean }
-      is_super_admin: { Args: never; Returns: boolean }
-      my_school_features: { Args: never; Returns: Json }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      marks_entry_assessment_active: {
+        Args: { _key: string; _school: string }
+        Returns: boolean
+      }
+      marks_entry_assessment_max: {
+        Args: { _fallback: number; _key: string; _school: string }
+        Returns: number
+      }
+      marks_entry_assignment_progress: {
+        Args: { _assignment_id: string }
+        Returns: Json
+      }
+      marks_entry_assignment_writable: {
+        Args: { _assignment_id: string; _term_id: string }
+        Returns: boolean
+      }
+      marks_entry_can_read_nursery: {
+        Args: {
+          _learner_id: string
+          _learning_area_id: string
+          _term_id: string
+        }
+        Returns: boolean
+      }
+      marks_entry_can_read_primary: {
+        Args: { _learner_id: string; _subject_id: string; _term_id: string }
+        Returns: boolean
+      }
+      marks_entry_config: { Args: { _school: string }; Returns: Json }
+      marks_entry_current_teacher: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      marks_entry_final_mark: {
+        Args: { _school: string; _values: Json }
+        Returns: number
+      }
+      marks_entry_is_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      marks_entry_overview: { Args: { _term_id: string }; Returns: Json }
+      marks_entry_percent: {
+        Args: { _key: string; _raw: number; _school: string }
+        Returns: number
+      }
+      marks_entry_review: {
+        Args: { _action: string; _note?: string; _submission_id: string }
+        Returns: Json
+      }
+      marks_entry_save_nursery: {
+        Args: { _device_id?: string; _rows: Json; _term_id: string }
+        Returns: Json
+      }
+      marks_entry_save_primary: {
+        Args: { _device_id?: string; _rows: Json; _term_id: string }
+        Returns: Json
+      }
+      marks_entry_submit: { Args: { _assignment_id: string }; Returns: Json }
+      marks_entry_validate_mark: {
+        Args: {
+          _fallback: number
+          _key: string
+          _mark: number
+          _school: string
+        }
+        Returns: undefined
+      }
+      my_school_features: { Args: Record<PropertyKey, never>; Returns: Json }
       record_template_verification: {
         Args: {
           _academic_year: number
