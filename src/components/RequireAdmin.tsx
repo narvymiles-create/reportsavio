@@ -6,11 +6,11 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function RequireAdmin({ children }: { children: React.ReactNode }) {
-  const { user, isAdmin, isSuperAdmin, schoolId, loading, signOut, refreshContext } = useAuth();
+  const { user, isAdmin, isSuperAdmin, isTeacher, schoolId, loading, signOut, refreshContext } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [setupError, setSetupError] = useState<string | null>(null);
-  const needsSchool = !loading && !!user && !isSuperAdmin && !schoolId;
+  const needsSchool = !loading && !!user && !isSuperAdmin && !isTeacher && !schoolId;
 
   // New accounts get their school created automatically (no setup form).
   useEffect(() => {
@@ -35,6 +35,8 @@ export function RequireAdmin({ children }: { children: React.ReactNode }) {
   if (!user) {
     return <Navigate to="/auth" state={{ from: location }} replace />;
   }
+
+  if (isTeacher && !isAdmin && !isSuperAdmin) return <Navigate to="/teacher/marks" replace />;
 
   // Super admins bypass school requirement
   if (!isSuperAdmin && !schoolId) {

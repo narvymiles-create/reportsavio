@@ -3645,6 +3645,7 @@ export type Database = {
       }
       is_school_billing_admin: { Args: { _school: string }; Returns: boolean }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      marks_entry_admin_for: { Args: { _school: string }; Returns: boolean }
       marks_entry_assessment_active: {
         Args: { _key: string; _school: string }
         Returns: boolean

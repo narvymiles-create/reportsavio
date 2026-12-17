@@ -22,6 +22,9 @@ import { useTemplateExams } from "@/hooks/useTemplateExams";
 import { useAssessmentConfig } from "@/hooks/useAssessmentConfig";
 import { assessmentPercent, finalMark, isLegacy } from "@/lib/assessmentConfig";
 import { useAuth } from "@/contexts/AuthContext";
+import { MarksSubmissionPanel } from "@/components/MarksSubmissionPanel";
+import { useMarksEntry, useMarksEntryOverview } from "@/hooks/useMarksEntry";
+import { assignmentWritable, marksEntryDeviceId, type MarksEntryAssignment } from "@/lib/marksEntry";
 
 
 export type ExamColumn = string;
@@ -42,7 +45,7 @@ const LEGACY_TITLES: Record<string, string> = {
   eot: "END OF TERM EXAMS FORM",
 };
 
-export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
+export default function MarksFormPage({ exam, assignment }: { exam: ExamColumn; assignment?: MarksEntryAssignment }) {
   const { enabled: featureOn } = useFeatures();
   const marksheetOutput = featureOn("marksheet_output");
   const marksEntry = featureOn("marks_entry");
@@ -58,12 +61,18 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
   const [bands, setBands] = useState<GradeBand[]>([]);
   const [school, setSchool] = useState<{ name: string } | null>(null);
 
-  const [termId, setTermId] = useState("");
-  const [classId, setClassId] = useState("");
-  const [streamId, setStreamId] = useState<string>("all");
+  const [termId, setTermId] = useState(assignment?.term_id ?? "");
+  const [classId, setClassId] = useState(assignment?.class_id ?? "");
+  const [streamId, setStreamId] = useState<string>(assignment?.stream_id ?? "all");
   const [sortBy, setSortBy] = useState<"name" | "position">("name");
   // Print/download options are shared by every marks-entry form and persisted per admin + school.
-  const { user, schoolId } = useAuth();
+  const { user, schoolId, isAdmin, isSuperAdmin } = useAuth();
+  const teacherView = !!assignment && !isAdmin && !isSuperAdmin;
+  const { mode } = useMarksEntry();
+  const overview = useMarksEntryOverview(termId);
+  const status = overview.data?.find(r => r.assignment_id === assignment?.id)?.status;
+  const writable = !teacherView || assignmentWritable(assignment, mode, status).allowed;
+  const [reload, setReload] = useState(0);
   const optsKey = `marks-print-options:${user?.id ?? "anon"}:${schoolId ?? "none"}`;
   const readOpts = (key: string) => {
     try { const o = JSON.parse(localStorage.getItem(key) || "{}"); return { hidePosition: o.hidePosition === true, hideEmptyOptional: o.hideEmptyOptional === true, hideRemarks: o.hideRemarks === true }; }
@@ -133,7 +142,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
       setBands((gb.data ?? []) as GradeBand[]);
       setSchool((si.data as any) ?? null);
       const current = (t.data ?? []).find((x: any) => x.is_current);
-      if (current) setTermId(current.id);
+      if (current && !assignment) setTermId(current.id);
       setLoading(false);
     })();
   }, []);
@@ -146,7 +155,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
         supabase.from("subjects").select("*").eq("class_id", classId).order("sort_order"),
         supabase.from("learners").select("id,full_name,class_id,stream_id,index_no").eq("class_id", classId).order("full_name"),
       ]);
-      setSubjects((sub.data ?? []) as Subject[]);
+      setSubjects(((sub.data ?? []) as Subject[]).filter(s => !assignment || s.id === assignment.subject_id));
       setLearners((ln.data ?? []) as Learner[]);
     })();
   }, [classId]);
@@ -158,21 +167,21 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
     (async () => {
       const { data } = await supabase
         .from("marks")
-        .select("id,learner_id,subject_id,bot,mid,eot")
+        .select("*")
         .eq("term_id", termId)
         .in("subject_id", ids);
       const map: Record<string, MarkRow> = {};
       (data ?? []).forEach((m: any) => { map[`${m.learner_id}|${m.subject_id}`] = m; });
       // Marks for school-configured extra assessments live in assessment_marks.
-      const { data: extra } = await supabase.from("assessment_marks").select("learner_id,subject_id,assessment_key,mark").eq("term_id", termId).in("subject_id", ids);
+      const { data: extra } = await supabase.from("assessment_marks").select("*").eq("term_id", termId).in("subject_id", ids);
       (extra ?? []).forEach((e) => {
         const k = `${e.learner_id}|${e.subject_id}`;
-        map[k] = { ...(map[k] ?? { learner_id: e.learner_id, subject_id: e.subject_id, bot: null, mid: null, eot: null }), [e.assessment_key]: e.mark == null ? null : Number(e.mark) };
+        map[k] = { ...(map[k] ?? { learner_id: e.learner_id, subject_id: e.subject_id, bot: null, mid: null, eot: null }), [e.assessment_key]: e.mark == null ? null : Number(e.mark), extraRevisions: { ...(map[k]?.extraRevisions ?? {}), [e.assessment_key]: e.revision } };
       });
       setMarks(map);
       setBaseline(JSON.parse(JSON.stringify(map)));
     })();
-  }, [termId, subjects]);
+  }, [termId, subjects, reload]);
 
   const filteredLearners = useMemo(() => {
     if (streamId === "all") return learners;
@@ -360,41 +369,34 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
     if (bands.length === 0) {
       return toast({ title: "Set up grading first", description: "Add grade bands in Grading System.", variant: "destructive" });
     }
+    if (!writable) return toast({ title: "Assignment is locked", variant: "destructive" });
     setSaving(true);
     const payload: any[] = [];
-    const extraPayload: any[] = [];
     for (const l of filteredLearners) {
       for (const s of subjects) {
-        const m = marks[`${l.id}|${s.id}`];
-        if (!m) continue;
-        if (m.bot == null && m.mid == null && m.eot == null && !extraIds.some(id => m[id] != null)) continue;
-        if (!isLegacy(exam) && (m[exam] ?? null) !== (baseline[`${l.id}|${s.id}`]?.[exam] ?? null)) extraPayload.push({ term_id: termId, learner_id: l.id, subject_id: s.id, assessment_key: exam, mark: m[exam] ?? null });
-        const total = finalMark(assessCfg, m);
-        const band = gradeFor(total, bands);
-        const ti = teachers.find(t => t.id === s.subject_teacher_id)?.initials ?? null;
+        const key = `${l.id}|${s.id}`;
+        const m = marks[key];
+        const old = baseline[key];
+        if (!m || (m[exam] ?? null) === (old?.[exam] ?? null)) continue;
         payload.push({
-          term_id: termId,
-          learner_id: l.id,
-          subject_id: s.id,
-          bot: m.bot, mid: m.mid, eot: m.eot,
-          total,
-          grade: band?.grade ?? null,
-          points: band?.points ?? null,
-          remark: band?.remark ?? null,
-          teacher_initials: ti,
+          learner_id: l.id, subject_id: s.id, expected_revision: old?.revision ?? 0,
+          assignment_id: assignment?.id,
+          changes: isLegacy(exam) ? { [exam]: m[exam] ?? null } : {},
+          extra_changes: !isLegacy(exam) ? { [exam]: { mark: m[exam] ?? null, expected_revision: old?.extraRevisions?.[exam] ?? 0 } } : {},
+          teacher_initials: teachers.find(t => t.id === s.subject_teacher_id)?.initials ?? null,
         });
       }
     }
-    if (payload.length === 0) { setSaving(false); return toast({ title: "Nothing to save" }); }
-    let { error } = await supabase.from("marks").upsert(payload as any, { onConflict: "term_id,learner_id,subject_id" });
-    if (!error && extraPayload.length) ({ error } = await supabase.from("assessment_marks").upsert(extraPayload, { onConflict: "term_id,learner_id,subject_id,assessment_key" }));
+    if (!payload.length) { setSaving(false); return; }
+    const { error } = await supabase.rpc("marks_entry_save_primary", { _term_id: termId, _rows: payload, _device_id: marksEntryDeviceId() });
     setSaving(false);
     if (error) return toast({ title: "Save failed", description: error.message, variant: "destructive" });
-    setBaseline(JSON.parse(JSON.stringify(marks)));
-    toast({ title: `Saved ${payload.length} record(s)` });
+    setReload(r => r + 1);
+    await overview.refetch();
+    toast({ title: teacherView ? "Draft saved" : `Saved ${payload.length} record(s)` });
   };
 
-  const handlePrint = () => { if (marksheetOutput) window.print(); };
+  const handlePrint = () => { if (!teacherView && marksheetOutput) window.print(); };
 
   const exportFilename = () => {
     const examName = exam.toUpperCase();
@@ -537,7 +539,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
         <div className="grid grid-cols-2 gap-2 rounded-md border bg-card p-3 sm:grid-cols-3 sm:gap-3 sm:p-4">
           <div className="col-span-2 sm:col-span-1">
             <Label>Term</Label>
-            <Select value={termId} onValueChange={setTermId}>
+            <Select value={termId} onValueChange={setTermId} disabled={teacherView}>
               <SelectTrigger><SelectValue placeholder="Select term" /></SelectTrigger>
               <SelectContent>
                 {terms.map(t => <SelectItem key={t.id} value={t.id}>{t.name} {t.year}{t.is_current ? " (current)" : ""}</SelectItem>)}
@@ -546,7 +548,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
           </div>
           <div>
             <Label>Class</Label>
-            <Select value={classId} onValueChange={(v) => { setClassId(v); setStreamId("all"); }}>
+            <Select value={classId} onValueChange={(v) => { setClassId(v); setStreamId("all"); }} disabled={teacherView}>
               <SelectTrigger><SelectValue placeholder="Select class" /></SelectTrigger>
               <SelectContent>
                 {classes.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
@@ -555,7 +557,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
           </div>
           <div>
             <Label>Stream</Label>
-            <Select value={streamId} onValueChange={setStreamId} disabled={!classId}>
+            <Select value={streamId} onValueChange={setStreamId} disabled={!classId || teacherView}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All streams</SelectItem>
@@ -570,7 +572,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
 
         {/* Action toolbar */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <Button className="w-full px-3 sm:w-auto" variant="outline" onClick={handlePrint} disabled={!classId || filteredLearners.length === 0 || !marksheetOutput} title={marksheetOutput ? undefined : "Turned off by Skavio"}>
+          <Button className="w-full px-3 sm:w-auto" variant="outline" onClick={handlePrint} disabled={teacherView || !classId || filteredLearners.length === 0 || !marksheetOutput} title={marksheetOutput ? undefined : "Turned off by Skavio"}>
             <Printer className="mr-2 h-4 w-4" /> Print
           </Button>
           <Button className="w-full px-3 sm:w-auto" variant="outline" onClick={() => setImportOpen(true)} disabled={!classId || subjects.length === 0 || !marksEntry}>
@@ -578,7 +580,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="col-span-2 w-full sm:col-span-1 sm:w-auto" variant="outline" disabled={!classId || displayLearners.length === 0 || exporting || !marksheetOutput}>
+              <Button className="col-span-2 w-full sm:col-span-1 sm:w-auto" variant="outline" disabled={teacherView || !classId || displayLearners.length === 0 || exporting || !marksheetOutput}>
                 {exporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />} Download
               </Button>
             </DropdownMenuTrigger>
@@ -726,6 +728,7 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
                                 max={assessment && assessment.maxMarks !== 100 ? assessment.maxMarks : s.max_marks}
                                 value={v ?? ""}
                                 onChange={(e) => setMark(l.id, s.id, e.target.value)}
+                                disabled={!writable || !marksEntry}
                               />
                               <span className="mark-grade">{v != null && grade ? `(${grade})` : ""}</span>
                             </div>
@@ -844,15 +847,16 @@ export default function MarksFormPage({ exam }: { exam: ExamColumn }) {
           </>
         )}
       </div>
+      <MarksSubmissionPanel termId={termId} filter={r => r.level === "primary" && r.class_id === classId && (!assignment || r.assignment_id === assignment.id)} />
       <div className="no-print flex justify-end">
         <Button
           onClick={saveAll}
-          disabled={saving || !termId || !classId || filteredLearners.length === 0 || !isDirty}
+          disabled={saving || !writable || !marksEntry || !termId || !classId || filteredLearners.length === 0 || !isDirty}
           className="w-full sm:w-auto sm:min-w-40"
           title={!isDirty ? "No new changes made" : "Save changes"}
         >
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-          Save{isDirty ? " *" : ""}
+          {teacherView ? "Save draft" : "Save"}{isDirty ? " *" : ""}
         </Button>
       </div>
     </div>

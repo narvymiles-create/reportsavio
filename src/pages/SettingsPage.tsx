@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MarksEntrySettings } from "@/components/MarksEntrySettings";
 import { AssessmentSettings } from "@/components/AssessmentSettings";
 import { ReportFieldsManagement } from "@/components/ReportFieldsManagement";
 import { useReportModule } from "@/hooks/useReportModule";
@@ -148,6 +149,7 @@ export default function SettingsPage() {
         <p className="text-muted-foreground">Manage school houses and configure learner / report card fields.</p>
       </div>
 
+      {schoolId && <MarksEntrySettings />}
       {schoolId && !moduleLoading && module === "primary" && <AssessmentSettings key={schoolId} schoolId={schoolId} />}
       {/* SECTION A: HOUSES */}
       {schoolId && !moduleLoading && <ReportFieldsManagement key={`fields:${schoolId}:${module}`} schoolId={schoolId} level={module} />}

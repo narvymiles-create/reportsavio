@@ -190,6 +190,13 @@
       "when": 1797404978386,
       "tag": "0026_dual_marks_entry_secure_workflow",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797496866919,
+      "tag": "0027_dual_marks_school_isolation",
+      "breakpoints": true
     }
   ]
 }

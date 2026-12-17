@@ -9,6 +9,8 @@ type AuthCtx = {
   session: Session | null;
   isAdmin: boolean;
   isSuperAdmin: boolean;
+  isTeacher: boolean;
+  teacherId: string | null;
   schoolId: string | null;
   loading: boolean;
   refreshContext: () => Promise<void>;
@@ -24,6 +26,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  const [isTeacher, setIsTeacher] = useState(false);
+  const [teacherId, setTeacherId] = useState<string | null>(null);
   const [schoolId, setSchoolId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   // A wrong device clock makes every new sign-in look expired, so the auth
@@ -41,6 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsAdmin(false);
       setIsSuperAdmin(false);
       setSchoolId(null);
+      setIsTeacher(false);
+      setTeacherId(null);
       return;
     }
     const [rolesRes, memRes] = await Promise.all([
@@ -56,6 +62,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsAdmin(roles.includes("admin"));
     setIsSuperAdmin(roles.includes("super_admin"));
     setSchoolId(((memRes.data as any)?.school_id ?? null) as string | null);
+    const { data: linkedTeacher } = await supabase.from("teachers").select("id,account_disabled_at").eq("user_id", uid).eq("school_id", (memRes.data as any)?.school_id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
+    setIsTeacher(roles.includes("teacher") && !!linkedTeacher && !linkedTeacher.account_disabled_at);
+    setTeacherId(linkedTeacher && !linkedTeacher.account_disabled_at ? linkedTeacher.id : null);
   }, []);
 
   const refreshContext = useCallback(async () => {
@@ -128,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, session, isAdmin, isSuperAdmin, schoolId, loading, refreshContext, signIn, signUp, signOut }}
+      value={{ user, session, isAdmin, isSuperAdmin, isTeacher, teacherId, schoolId, loading, refreshContext, signIn, signUp, signOut }}
     >
       {clockWrong ? <ClockWarning /> : children}
     </AuthContext.Provider>
