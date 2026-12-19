@@ -1185,6 +1185,9 @@ export type Database = {
           created_at: string
           created_by: string | null
           created_device_id: string | null
+          draft_assignment_id: string | null
+          draft_by: string | null
+          draft_values: Json | null
           eot: number | null
           grade: string | null
           id: string
@@ -1208,6 +1211,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_device_id?: string | null
+          draft_assignment_id?: string | null
+          draft_by?: string | null
+          draft_values?: Json | null
           eot?: number | null
           grade?: string | null
           id?: string
@@ -1230,6 +1236,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_device_id?: string | null
+          draft_assignment_id?: string | null
+          draft_by?: string | null
+          draft_values?: Json | null
           eot?: number | null
           grade?: string | null
           id?: string
@@ -1595,6 +1604,9 @@ export type Database = {
           created_at: string
           created_by: string | null
           created_device_id: string | null
+          draft_assignment_id: string | null
+          draft_by: string | null
+          draft_values: Json | null
           grade: string | null
           id: string
           learner_id: string
@@ -1612,6 +1624,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_device_id?: string | null
+          draft_assignment_id?: string | null
+          draft_by?: string | null
+          draft_values?: Json | null
           grade?: string | null
           id?: string
           learner_id: string
@@ -1628,6 +1643,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_device_id?: string | null
+          draft_assignment_id?: string | null
+          draft_by?: string | null
+          draft_values?: Json | null
           grade?: string | null
           id?: string
           learner_id?: string
@@ -3691,6 +3709,10 @@ export type Database = {
       marks_entry_percent: {
         Args: { _key: string; _raw: number; _school: string }
         Returns: number
+      }
+      marks_entry_publish: {
+        Args: { _assignment_id: string }
+        Returns: undefined
       }
       marks_entry_review: {
         Args: { _action: string; _note?: string; _submission_id: string }

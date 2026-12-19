@@ -68,9 +68,9 @@ export default function NurseryAssessmentPage({ assignment }: { assignment?: Mar
     if (!learnerId || !termId) { setData({}); return; }
     supabase.from("nursery_assessments" as any).select("*").eq("learner_id", learnerId).eq("term_id", termId).then(({ data }) => {
       const m: Record<string, { grade: string; comment: string }> = {};
-      (data as any[] ?? []).forEach((r) => { m[r.learning_area_id] = { grade: r.grade ?? "", comment: r.comment ?? "" }; });
+      (data as any[] ?? []).forEach((r) => { const values = teacherView && r.draft_assignment_id === assignment?.id ? r.draft_values : r; m[r.learning_area_id] = { grade: values?.grade ?? "", comment: values?.comment ?? "" }; });
       setData(m);
-      setBaseline(Object.fromEntries(((data as any[]) ?? []).map(r => [r.learning_area_id, { grade: r.grade ?? "", comment: r.comment ?? "", revision: r.revision }])));
+      setBaseline(Object.fromEntries(((data as any[]) ?? []).map(r => [r.learning_area_id, { ...m[r.learning_area_id], revision: r.revision }])));
     });
   }, [learnerId, termId, reload]);
 

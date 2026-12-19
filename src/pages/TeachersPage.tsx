@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -141,8 +142,8 @@ export default function TeachersPage() {
       full_name: formName,
       role: isNursery ? "class_teacher" : fd.get("role"),
       initials: isNursery ? "" : formInitials,
-      email: isNursery ? "" : fd.get("email"),
-      phone: isNursery ? "" : fd.get("phone"),
+      email: fd.get("email"),
+      phone: fd.get("phone"),
     });
     if (!parsed.success) {
       toast({
@@ -155,8 +156,8 @@ export default function TeachersPage() {
     const payload = {
       ...parsed.data,
       initials: isNursery ? null : (parsed.data.initials || autoInitials(parsed.data.full_name) || null),
-      email: isNursery ? null : (parsed.data.email || null),
-      phone: isNursery ? null : (parsed.data.phone || null),
+      email: parsed.data.email || null,
+      phone: parsed.data.phone || null,
     };
     setSubmitting(true);
     let error;
@@ -316,7 +317,7 @@ export default function TeachersPage() {
                   </div>
                 </div>
               )}
-              {!isNursery && (
+              {(
                 <>
                   <div className="space-y-1.5">
                     <Label htmlFor="email">Email</Label>
@@ -338,6 +339,8 @@ export default function TeachersPage() {
           </DialogContent>
         </Dialog>
       </div>
+
+      <Button variant="outline" asChild><Link to="/marks-management?tab=accounts">Manage teacher sign-in accounts and marks assignments</Link></Button>
 
       {/* Edit Assignment Dialog */}
       <Dialog open={assignOpen} onOpenChange={(o) => { setAssignOpen(o); if (!o) setAssignTeacher(null); }}>

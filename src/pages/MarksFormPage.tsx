@@ -178,6 +178,7 @@ export default function MarksFormPage({ exam, assignment }: { exam: ExamColumn; 
         const k = `${e.learner_id}|${e.subject_id}`;
         map[k] = { ...(map[k] ?? { learner_id: e.learner_id, subject_id: e.subject_id, bot: null, mid: null, eot: null }), [e.assessment_key]: e.mark == null ? null : Number(e.mark), extraRevisions: { ...(map[k]?.extraRevisions ?? {}), [e.assessment_key]: e.revision } };
       });
+      if (teacherView) Object.keys(map).forEach(k => { if (map[k].draft_assignment_id === assignment?.id) map[k] = { ...map[k], ...(map[k].draft_values ?? {}) }; });
       setMarks(map);
       setBaseline(JSON.parse(JSON.stringify(map)));
     })();

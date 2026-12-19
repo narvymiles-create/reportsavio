@@ -58,6 +58,7 @@ const primaryGroups = [
     items: [
       { title: "Learners", url: "/learners", icon: Users },
       { title: "Marks Entry", url: "/marks", icon: ClipboardList },
+      { title: "Marks Entry Management", url: "/marks-management", icon: ShieldCheck },
       { title: "Grading System", url: "/grading", icon: Award },
       { title: "Comments", url: "/comments", icon: MessageSquareText },
       { title: "Signatures", url: "/signatures", icon: PenLine },
@@ -85,6 +86,7 @@ const nurseryGroups = [
     items: [
       { title: "Nursery Learners", url: "/nursery/learners", icon: Baby },
       { title: "Assessment Entry", url: "/nursery/assessment", icon: ClipboardList },
+      { title: "Marks Entry Management", url: "/marks-management", icon: ShieldCheck },
       { title: "Comments", url: "/comments", icon: MessageSquareText },
       { title: "Signatures", url: "/signatures", icon: PenLine },
     ],

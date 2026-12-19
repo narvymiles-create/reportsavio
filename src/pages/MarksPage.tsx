@@ -13,6 +13,7 @@ import { computeTotal, gradeFor, type GradeBand } from "@/lib/grading";
 import { Link } from "react-router-dom";
 import { useTemplateExams } from "@/hooks/useTemplateExams";
 import { useAssessmentConfig } from "@/hooks/useAssessmentConfig";
+import { marksEntryDeviceId } from "@/lib/marksEntry";
 import { activeAssessments, finalMark, isLegacy } from "@/lib/assessmentConfig";
 
 type Term = { id: string; name: string; year: number; is_current: boolean };
@@ -23,6 +24,7 @@ type Learner = { id: string; full_name: string; class_id: string | null; stream_
 type Teacher = { id: string; initials: string | null; full_name: string };
 type MarkRow = {
   id?: string;
+  revision?: number;
   learner_id: string;
   subject_id: string;
   bot: number | null;
@@ -49,6 +51,8 @@ export default function MarksPage() {
 
   // marks indexed by learner_id
   const [marks, setMarks] = useState<Record<string, MarkRow>>({});
+  const [baseline, setBaseline] = useState<Record<string, MarkRow>>({});
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     (async () => {
@@ -92,14 +96,15 @@ export default function MarksPage() {
     (async () => {
       const { data } = await supabase
         .from("marks")
-        .select("id,learner_id,subject_id,bot,mid,eot")
+        .select("id,learner_id,subject_id,bot,mid,eot,revision")
         .eq("term_id", termId)
         .eq("subject_id", subjectId);
       const map: Record<string, MarkRow> = {};
       (data ?? []).forEach((m: any) => { map[m.learner_id] = m; });
       setMarks(map);
+      setBaseline(JSON.parse(JSON.stringify(map)));
     })();
-  }, [termId, subjectId]);
+  }, [termId, subjectId, reload]);
 
   const filteredLearners = useMemo(() => {
     if (streamId === "all") return learners;
@@ -134,40 +139,18 @@ export default function MarksPage() {
     if (bands.length === 0) {
       return toast({ title: "Set up grading first", description: "Add grade bands in Grading System.", variant: "destructive" });
     }
+    const payload = filteredLearners.flatMap(l => {
+      const m = marks[l.id]; const old = baseline[l.id];
+      if (!m) return [];
+      const changes = Object.fromEntries((["bot", "mid", "eot"] as const).filter(key => (m[key] ?? null) !== (old?.[key] ?? null)).map(key => [key, m[key] ?? null]));
+      return Object.keys(changes).length ? [{ learner_id: l.id, subject_id: subjectId, expected_revision: old?.revision ?? 0, changes, teacher_initials: teacherInitials }] : [];
+    });
+    if (!payload.length) return toast({ title: "No new changes made" });
     setSaving(true);
-    const { data: extra } = await supabase.from("assessment_marks").select("learner_id,assessment_key,mark").eq("term_id", termId).eq("subject_id", subjectId);
-    const extraOf = (id: string) => Object.fromEntries((extra ?? []).filter(e => e.learner_id === id).map(e => [e.assessment_key, e.mark == null ? null : Number(e.mark)]));
-    const payload = filteredLearners
-      .map(l => marks[l.id])
-      .filter((m): m is MarkRow => !!m && (m.bot != null || m.mid != null || m.eot != null))
-      .map(m => {
-        const total = finalMark(assessCfg, { ...extraOf(m.learner_id), bot: m.bot, mid: m.mid, eot: m.eot });
-        const band = gradeFor(total, bands);
-        return {
-          term_id: termId,
-          learner_id: m.learner_id,
-          subject_id: subjectId,
-          bot: m.bot,
-          mid: m.mid,
-          eot: m.eot,
-          total,
-          grade: band?.grade ?? null,
-          points: band?.points ?? null,
-          remark: band?.remark ?? null,
-          teacher_initials: teacherInitials,
-        };
-      });
-
-    if (payload.length === 0) {
-      setSaving(false);
-      return toast({ title: "Nothing to save" });
-    }
-
-    const { error } = await supabase
-      .from("marks")
-      .upsert(payload as any, { onConflict: "term_id,learner_id,subject_id" });
+    const { error } = await supabase.rpc("marks_entry_save_primary", { _term_id: termId, _rows: payload, _device_id: marksEntryDeviceId() });
     setSaving(false);
     if (error) return toast({ title: "Save failed", description: error.message, variant: "destructive" });
+    setReload(r => r + 1);
     toast({ title: `Saved ${payload.length} record(s)` });
   };
 

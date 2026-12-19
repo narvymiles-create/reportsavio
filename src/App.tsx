@@ -4,6 +4,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { RequireStaff } from "@/components/RequireStaff";
+import TeacherMarksPage from "./pages/TeacherMarksPage";
+import MarksManagementPage from "./pages/MarksManagementPage";
 import { RequireAdmin } from "@/components/RequireAdmin";
 import { AppLayout } from "@/components/AppLayout";
 import Auth from "./pages/Auth";
@@ -71,8 +74,9 @@ const HomeDashboard = () => {
 
 /** Signed-out visitors see the public home page; signed-in staff see their dashboard. */
 const HomeRoute = () => {
-  const { user, loading } = useAuth();
+  const { user, loading, isTeacher, isAdmin, isSuperAdmin } = useAuth();
   if (!loading && !user) return <HomePage />;
+  if (!loading && isTeacher && !isAdmin && !isSuperAdmin) return <Navigate to="/teacher/marks" replace />;
   return <Protected><HomeDashboard /></Protected>;
 };
 
@@ -111,6 +115,8 @@ const App = () => (
             <Route path="/teachers" element={<Protected><TeachersPage /></Protected>} />
             <Route path="/terms" element={<Protected><TermsPage /></Protected>} />
             <Route path="/learners" element={<Protected><FeatureNotice keys={["learner_editing", "custom_fields"]} /><LearnersPage /></Protected>} />
+            <Route path="/teacher/marks" element={<RequireStaff><TeacherMarksPage /></RequireStaff>} />
+            <Route path="/marks-management" element={<Protected><MarksManagementPage /></Protected>} />
             <Route path="/marks" element={<Protected><FeatureNotice keys={["marks_entry"]} /><MarksPage /></Protected>} />
             <Route path="/marks/bot" element={<Protected><FeatureNotice keys={["marks_entry", "marksheet_output"]} /><MarksBOTPage /></Protected>} />
             <Route path="/marks/mid" element={<Protected><FeatureNotice keys={["marks_entry", "marksheet_output"]} /><MarksMIDPage /></Protected>} />
